@@ -87,7 +87,6 @@ setuphub/
 ├── data/
 │   └── apps.js         # Ilovalar, kategoriyalar va to'plamlar bazasi
 ├── screenshots/        # Skrinshotlar va demo GIF
-├── .github/workflows/  # Avtomatlashtirish (vaqtinchalik)
 └── README.md
 ```
 
