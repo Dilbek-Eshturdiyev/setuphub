@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="phoenix">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SetupHub — Yangi PC uchun 1-Click Terminal O‘rnatuvchi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Intro Splash Animation -->
+  <div id="intro-splash" class="intro-splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="phoenixGradSplash" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff8c42"/>
+              <stop offset="100%" stop-color="#ff3d00"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#phoenixGradSplash)" fill-opacity="0.16" stroke="url(#phoenixGradSplash)" stroke-width="2.2"/>
+          <path d="M14 17L21 24L14 31" stroke="#ff8c42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="24" y1="31" x2="34" y2="31" stroke="#ff5722" stroke-width="3" stroke-linecap="round"/>
+          <path d="M31 12C31 15 29 17 29 19.5C29 21.5 30.5 23 32.5 23C34.5 23 36 21.5 36 19.5C36 17 34 15 34 13C35.5 14 37 16 37 18.5" stroke="#ff8c42" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="splash-title">SetupHub</div>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Animated Background -->
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="phoenixGradNav" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff8c42"/>
+                <stop offset="100%" stop-color="#ff3d00"/>
+              </linearGradient>
+            </defs>
+            <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#phoenixGradNav)" fill-opacity="0.16" stroke="url(#phoenixGradNav)" stroke-width="2.4"/>
+            <path d="M14 17L21 24L14 31" stroke="#ff8c42" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="24" y1="31" x2="34" y2="31" stroke="#ff5722" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M31 12C31 15 29 17 29 19.5C29 21.5 30.5 23 32.5 23C34.5 23 36 21.5 36 19.5C36 17 34 15 34 13" stroke="#ff8c42" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">SetupHub</span>
+          <span class="brand-tag">CLI App Store</span>
+        </div>
+      </div>
+
+      <div class="nav-center">
+        <!-- OS Switcher -->
+        <div class="os-switcher" role="tablist" aria-label="Operatsion tizim">
+          <div class="os-pill" id="os-pill"></div>
+          <button class="os-btn" data-os="windows" role="tab">
+            <svg class="os-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/>
+            </svg>
+            Windows
+          </button>
+          <button class="os-btn" data-os="mac" role="tab">
+            <svg class="os-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.82-1.33z"/>
+            </svg>
+            macOS
+          </button>
+          <button class="os-btn" data-os="linux" role="tab">
+            <svg class="os-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <polyline points="7 15 10 12 7 9"></polyline>
+              <line x1="12" y1="15" x2="17" y2="15"></line>
+            </svg>
+            Linux
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="lang-switcher" role="group" aria-label="Til">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#landing-page" class="nav-link" data-i18n="navHow">Qanday ishlaydi?</a>
+        <a href="#main-app" class="nav-cta" data-i18n="navApps">Ilovalar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dedicated Landing Page with Scroll Animations -->
+  <section id="landing-page" class="landing-page">
+    <div class="container landing-container">
+      <div class="landing-hero reveal">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Phoenix Edition • CLI App Store
+        </div>
+        <h1 class="landing-title" data-i18n="landingTitle">
+          Yangi PC‘ni <span class="gradient-text">1 daqiqada</span><br />to‘liq sozlang
+        </h1>
+        <p class="landing-sub" data-i18n="landingSub">
+          Har bir dasturni saytma-sayt qidirib yuklab olishni unuting. SetupHub orqali kerakli ilovalarni belgilang va bitta terminal buyrug‘i bilan hammasini avtomatik o‘rnating.
+        </p>
+        <div class="landing-actions">
+          <a href="#main-app" class="landing-btn primary" data-i18n="landingCta">
+            Ilovalarni tanlash
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+          <a href="#how-it-works" class="landing-btn secondary" data-i18n="navHow">Qanday ishlaydi?</a>
+        </div>
+      </div>
+
+      <div id="how-it-works" class="scroll-steps">
+        <div class="step-card reveal" style="--delay: 0ms">
+          <div class="step-num">01</div>
+          <h3 data-i18n="step1Title">Operatsion tizimni tanlang</h3>
+          <p data-i18n="step1Desc">Yuqoridagi paneldan <strong>Windows</strong> (<code>winget</code>), <strong>macOS</strong> (<code>brew</code>) yoki <strong>Linux</strong> (<code>Arch</code>, <code>Ubuntu</code>, <code>Fedora</code>, <code>Flatpak</code>) ni tanlang.</p>
+        </div>
+        <div class="step-card reveal" style="--delay: 120ms">
+          <div class="step-num">02</div>
+          <h3 data-i18n="step2Title">Ilovalarni belgilang</h3>
+          <p data-i18n="step2Desc">39+ ta tayyor ilova, AI vositalar va tezkor to‘plamlardan keraklilarini bir bosishda tanlang.</p>
+        </div>
+        <div class="step-card reveal" style="--delay: 240ms">
+          <div class="step-num">03</div>
+          <h3 data-i18n="step3Title">Terminalga tashlang</h3>
+          <p data-i18n="step3Desc">Pastda tayyor bo‘lgan buyruqni nusxalab terminalga qo‘ying yoki <code>.sh</code> / <code>.ps1</code> skriptni yuklab olib ishga tushiring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Page -->
+  <main id="main-app" class="container main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Yangi PC uchun barcha ilovalar — bitta terminal buyrug‘ida
+      </div>
+      <h1>Kerakli ilovalarni tanlang,<br /><span class="gradient-text">terminalga tashlang va o‘rnating</span></h1>
+      <p class="hero-sub">
+        Windows (<code>winget</code>), macOS (<code>brew</code>) va Linux (<code>CachyOS/Arch</code>, <code>Ubuntu</code>, <code>Fedora</code>, <code>Flatpak</code>) uchun tayyor buyruqlar bazasi.
+      </p>
+
+      <!-- Search & Distro Bar -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Ilova, AI vosita yoki buyruq qidiring... (masalan: ollama, steam, cursor)"
+            autocomplete="off"
+          />
+          <kbd class="kbd-hint">/</kbd>
+          <button id="clear-search" class="clear-search hidden" title="Tozalash">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="12" height="12">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="linux-distro-wrap" class="distro-wrap hidden">
+          <span class="distro-label">Distro:</span>
+          <div class="distro-pills">
+            <button class="distro-btn active" data-distro="arch">Arch / CachyOS</button>
+            <button class="distro-btn" data-distro="ubuntu">Ubuntu / Debian</button>
+            <button class="distro-btn" data-distro="fedora">Fedora</button>
+            <button class="distro-btn" data-distro="flatpak">Flatpak</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Starter Packs -->
+    <section class="packs-section">
+      <div class="section-header">
+        <h2 class="section-title-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          Tez tanlash to‘plamlari
+        </h2>
+        <span class="section-hint">Bir bosishda tayyor to‘plamni belgilang</span>
+      </div>
+      <div class="packs-grid" id="packs-grid"></div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="categories-bar" id="categories-bar"></section>
+
+    <!-- Results Info -->
+    <div class="results-meta">
+      <span id="results-count">0 ta ilova</span>
+      <div class="meta-actions">
+        <button id="select-visible-btn" class="ghost-btn">Ko‘rinayotganlarni tanlash</button>
+        <button id="deselect-all-btn" class="ghost-btn hidden">Hammasini bekor qilish</button>
+      </div>
+    </div>
+
+    <!-- Apps Grid -->
+    <section class="apps-grid" id="apps-grid"></section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="46" height="46">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </div>
+      <h3>Hech narsa topilmadi</h3>
+      <p>Boshqa kalit so‘z yozib ko‘ring yoki barcha kategoriyalarni tanlang.</p>
+    </div>
+  </main>
+
+  <!-- Floating Command Dock -->
+  <div id="command-dock" class="command-dock hidden">
+    <div class="dock-inner">
+      <div class="dock-top">
+        <div class="dock-info">
+          <span class="dock-badge" id="dock-count">0</span>
+          <span class="dock-title">ta ilova tanlandi — tayyor terminal buyrug‘i:</span>
+        </div>
+        <div class="dock-actions">
+          <button id="download-script-btn" class="dock-btn secondary" title="Skript fayl sifatida yuklab olish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Skript (.sh/.ps1)
+          </button>
+          <button id="copy-all-btn" class="dock-btn primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Nusxa olish
+          </button>
+          <button id="clear-dock-btn" class="dock-btn icon-only" title="Tozalash">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="dock-cmd-box">
+        <code id="combined-command"></code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js?v=3"></script>
+</body>
+</html>
+
